@@ -2495,7 +2495,7 @@
     "id": "pmvoyrxt7r61k",
     "name": "SATHIA DEVARAJU",
     "gender": "M",
-    "birth": "",
+    "birth": "1987-06-20",
     "death": "",
     "photo": "",
     "spouse": "",
@@ -2503,11 +2503,11 @@
     "mother": "pmvoyosjl2c1a",
     "notes": "",
     "deceased": false,
-    "fb": ""
+    "fb": "https://www.facebook.com/sahianathan.sathia/"
   },
   {
     "id": "pmvoysry2kf7d",
-    "name": "GOWRY",
+    "name": "GOWRY VELAN",
     "gender": "F",
     "birth": "",
     "death": "",
@@ -2517,7 +2517,7 @@
     "mother": "",
     "notes": "",
     "deceased": false,
-    "fb": ""
+    "fb": "https://www.facebook.com/gowry.anjala"
   },
   {
     "id": "pmvoyvd0v0jrd",
@@ -4779,7 +4779,7 @@
     "gender": "F",
     "birth": "",
     "death": "",
-    "photo": "PICTURE/JAYANTHI NAGAIYAH.jpeg",
+    "photo": "",
     "spouse": "",
     "father": "pmvnfazwfsr4j",
     "mother": "",
