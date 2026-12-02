@@ -100,6 +100,11 @@ body.dragging, body.dragging *{cursor:grabbing !important}
 .relmain{font-size:15px;line-height:1.4}
 .relmain b:last-child{color:var(--forest)}
 .relsub{font-size:13px;color:var(--muted);margin-top:3px}
+.relpath{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:9px;padding-top:8px;border-top:1px dashed #c3d0c9}
+.relpath .pn{padding:2px 10px;border-radius:999px;background:#fff;border:1px solid #c3d0c9;font:600 12.5px "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.relpath .pn.first{background:linear-gradient(#f8e6b4,#e2bf6a);border-color:#b08a3e;color:#4a3607}
+.relpath .pn.last{background:var(--forest);border-color:var(--forest);color:#fff}
+.relpath .pa{font-size:12px;font-style:italic;color:var(--muted)}
 @keyframes relin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.relout{animation:none}}
 #viewLabel{font:italic 15px Georgia,serif;opacity:.9;margin-right:6px}
@@ -778,6 +783,44 @@ function makeRelations(list){
       return term(r.up, r.down, sg, r.half) + "'s " + sx(g, "husband", "wife", "spouse");
     }
   };
+
+  /* ---- any connection at all: follow parent, child and spouse links from one person to another ---- */
+  const kids = new Map();
+  list.forEach(p => parentsOf(p.id).forEach(par => { if(!kids.has(par)) kids.set(par, []); kids.get(par).push(p.id); }));
+  const gOf = id => { const p = idMap.get(id); return p && (p.gender === "M" || p.gender === "F") ? p.gender : ""; };
+  const stepWord = (to, step) => step === "up" ? sx(gOf(to), "father", "mother", "parent") : step === "down" ? sx(gOf(to), "son", "daughter", "child") : sx(gOf(to), "husband", "wife", "spouse");
+  function route(a, b){                                // shortest chain of people from a to b (each with the kind of step taken to reach them)
+    if(!idMap.has(a) || !idMap.has(b)) return null;
+    const prev = new Map([[a, null]]); let frontier = [a];
+    while(frontier.length && !prev.has(b)){
+      const next = [];
+      for(const x of frontier){
+        const around = [];
+        parentsOf(x).forEach(y => around.push([y, "up"]));
+        (kids.get(x) || []).forEach(y => around.push([y, "down"]));
+        if(spouse.has(x)) around.push([spouse.get(x), "sp"]);
+        for(const [y, st] of around) if(!prev.has(y)){ prev.set(y, {from:x, step:st}); next.push(y); }
+      }
+      frontier = next;
+    }
+    if(!prev.has(b)) return null;
+    const rev = []; let cur = b;
+    while(cur !== a){ const q = prev.get(cur); rev.push({id:cur, step:q.step, from:q.from}); cur = q.from; }
+    return rev.reverse();
+  }
+  function connection(a, b){                           // the chain written out: "son's wife's father", plus every stop along the way
+    if(a === b) return null;
+    const hops = route(a, b); if(!hops) return null;
+    const words = []; let i = 0;
+    while(i < hops.length){
+      if(hops[i].step === "sp"){ words.push(stepWord(hops[i].id, "sp")); i++; continue; }
+      let j = i; while(j < hops.length && hops[j].step !== "sp") j++;     // a run of parent/child steps = one blood relationship
+      const start = i === 0 ? a : hops[i - 1].id, end = hops[j - 1].id, r = blood(start, end);
+      words.push(r ? term(r.up, r.down, gOf(end), r.half).toLowerCase() : hops.slice(i, j).map(h => stepWord(h.id, h.step)).join("'s "));
+      i = j;
+    }
+    return {text:words.join("'s "), stops:hops.map(h => ({id:h.id, word:stepWord(h.id, h.step)}))};
+  }
   function label(a, b){
     if(!idMap.has(a) || !idMap.has(b)) return "";
     if(a === b) return "";
@@ -793,7 +836,7 @@ function makeRelations(list){
     const o = opts[0];
     return inLaw[o.kind](o.x, g, o.sg);
   }
-  return {label};
+  return {label, connection};
 }
 
 // Jayamany is the starting point for relationships (found by name).
@@ -807,21 +850,27 @@ function relHtml(p){
   if(p.id === jid) return '<div class="relrow"><span class="relself">★ Starting point for relationships</span></div>';
   return `<div class="relrow"><button type="button" class="relbtn" id="bRel" aria-expanded="false" aria-controls="relOut">🔗 Relationship to ${esc(byId(jid).name)}</button><div class="relout" id="relOut" hidden></div></div>`;
 }
+function relAnswer(p, jid){
+  const R = makeRelations(people), J = byId(jid), jn = J.name || "Jayamany", pn = p.name || "This person";
+  const word = R.label(jid, p.id), back = R.label(p.id, jid), con = R.connection(jid, p.id), conBack = R.connection(p.id, jid);
+  if(!con) return `<div class="relsub">${esc(pn)} is not connected to ${esc(jn)} in this tree. Check that their parents or spouse are filled in.</div>`;
+  const thing = (word || con.text).toLowerCase(), thingBack = (back || (conBack ? conBack.text : "relative")).toLowerCase();
+  let html = `<div class="relmain"><b>${esc(pn)}</b> is <b>${esc(jn)}'s ${esc(thing)}</b></div><div class="relsub">${esc(jn)} is ${esc(pn)}'s ${esc(thingBack)}</div>`;
+  if(con.stops.length > 1){                            // show the people the connection passes through
+    const ids = [jid].concat(con.stops.map(x => x.id));
+    html += '<div class="relpath" aria-label="How they are connected">' + ids.map((id, i) =>
+      `<span class="pn${i === 0 ? " first" : i === ids.length - 1 ? " last" : ""}">${esc(byId(id).name || "Unnamed")}</span>` + (i < con.stops.length ? `<span class="pa">${esc(con.stops[i].word)} →</span>` : "")).join("") + "</div>";
+  }
+  return html;
+}
 function wireRel(p){
   const btn = $("bRel"); if(!btn) return;
-  const jid = jayamanyId(), J = byId(jid), out = $("relOut"), jn = J.name || "Jayamany", pn = p.name || "This person";
+  const jid = jayamanyId(), out = $("relOut");
   let built = false;
   btn.onclick = () => {
     const open = out.hidden;
-    if(open && !built){
-      const R = makeRelations(people), a = R.label(jid, p.id), b = R.label(p.id, jid);
-      out.innerHTML = a
-        ? `<div class="relmain"><b>${esc(pn)}</b> is <b>${esc(jn)}'s ${esc(a.toLowerCase())}</b></div><div class="relsub">${esc(jn)} is ${esc(pn)}'s ${esc((b || "relative").toLowerCase())}</div>`
-        : `<div class="relsub">${esc(pn)} is not linked to ${esc(jn)} in this tree.</div>`;
-      built = true;
-    }
-    out.hidden = !open; btn.setAttribute("aria-expanded", String(open));
-    btn.classList.toggle("open", open);
+    if(open && !built){ out.innerHTML = relAnswer(p, jid); built = true; }
+    out.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.classList.toggle("open", open);
   };
 }
 
