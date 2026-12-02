@@ -136,7 +136,7 @@
     "father": "",
     "mother": "",
     "notes": "",
-    "deceased": false,
+    "deceased": true,
     "fb": ""
   },
   {
@@ -2497,7 +2497,7 @@
     "gender": "M",
     "birth": "1987-06-20",
     "death": "",
-    "photo": "",
+    "photo": "PICTURE/SATHIA DEVARAJU.png",
     "spouse": "",
     "father": "pmvoynw57ka1v",
     "mother": "pmvoyosjl2c1a",
@@ -2511,7 +2511,7 @@
     "gender": "F",
     "birth": "",
     "death": "",
-    "photo": "",
+    "photo": "PICTURE/GOWRY VELAN.png",
     "spouse": "pmvoyr3tvnifk",
     "father": "",
     "mother": "",
