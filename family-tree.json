@@ -4982,5 +4982,19 @@
     "notes": "",
     "deceased": true,
     "fb": ""
+  },
+  {
+    "id": "pmx71w660rkok",
+    "name": "KING SHERA",
+    "gender": "F",
+    "birth": "",
+    "death": "",
+    "photo": "",
+    "spouse": "",
+    "father": "pmvnmdgbrtq0j",
+    "mother": "pmvnmfwvigmmo",
+    "notes": "",
+    "deceased": false,
+    "fb": ""
   }
 ]
