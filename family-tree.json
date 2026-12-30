@@ -863,7 +863,7 @@
     "spouse": "pmvo0e05v7wlx",
     "father": "pmvnzobsv3mk9",
     "mother": "pmvne1rzjzgdg",
-    "notes": "",
+    "notes": "No Children",
     "deceased": false,
     "fb": ""
   },
@@ -877,7 +877,7 @@
     "spouse": "pmvo0fl6k6pkx",
     "father": "pmvnzobsv3mk9",
     "mother": "pmvne1rzjzgdg",
-    "notes": "",
+    "notes": "No Children",
     "deceased": false,
     "fb": ""
   },
@@ -919,7 +919,7 @@
     "spouse": "",
     "father": "pmvnzobsv3mk9",
     "mother": "pmvne1rzjzgdg",
-    "notes": "",
+    "notes": "Single",
     "deceased": false,
     "fb": ""
   },
@@ -933,7 +933,7 @@
     "spouse": "pmvo0qy2367rd",
     "father": "pmvnzobsv3mk9",
     "mother": "pmvne1rzjzgdg",
-    "notes": "",
+    "notes": "No Children",
     "deceased": false,
     "fb": "https://www.facebook.com/lathamuthu.lathamuthu.35"
   },
@@ -947,7 +947,7 @@
     "spouse": "",
     "father": "pmvnzobsv3mk9",
     "mother": "pmvne1rzjzgdg",
-    "notes": "",
+    "notes": "Single",
     "deceased": false,
     "fb": ""
   },
@@ -962,8 +962,8 @@
     "father": "pmvnzobsv3mk9",
     "mother": "pmvne1rzjzgdg",
     "notes": "",
-    "deceased": false,
-    "fb": ""
+    "deceased": true,
+    "fb": "https://www.facebook.com/murugan.eagle"
   },
   {
     "id": "pmvo053rovg29",
@@ -1059,8 +1059,8 @@
     "spouse": "pmvnztgbmd65l",
     "father": "",
     "mother": "",
-    "notes": "",
-    "deceased": false,
+    "notes": "No Children",
+    "deceased": true,
     "fb": ""
   },
   {
@@ -1073,7 +1073,7 @@
     "spouse": "pmvnzue0f0lqf",
     "father": "",
     "mother": "",
-    "notes": "",
+    "notes": "No Children",
     "deceased": false,
     "fb": ""
   },
@@ -1129,7 +1129,7 @@
     "spouse": "pmvo005xqsbp8",
     "father": "",
     "mother": "",
-    "notes": "",
+    "notes": "No Children",
     "deceased": true,
     "fb": "https://www.facebook.com/latha.mutu.9"
   },
@@ -1141,8 +1141,8 @@
     "death": "",
     "photo": "PICTURE/SUNTHARI.JPG",
     "spouse": "pmvo02j93vm6b",
-    "father": "",
-    "mother": "",
+    "father": "pmy9ri2h2r7pb",
+    "mother": "pmy9ri2h2g0zf",
     "notes": "",
     "deceased": false,
     "fb": "https://www.facebook.com/sidhu.sun"
@@ -4669,7 +4669,7 @@
     "death": "",
     "photo": "PICTURE/JUNIOR BOY.jpeg",
     "spouse": "",
-    "father": "pmvnzvknsur17",
+    "father": "",
     "mother": "pmvnmi3grr9zl",
     "notes": "DIED",
     "deceased": true,
@@ -5108,5 +5108,89 @@
     "notes": "",
     "deceased": false,
     "fb": ""
+  },
+  {
+    "id": "pmy9ri2h2r7pb",
+    "name": "SUBRAMANIAM SINGARAM",
+    "gender": "M",
+    "birth": "1960-01-28",
+    "death": "",
+    "photo": "",
+    "spouse": "pmy9ri2h2g0zf",
+    "father": "",
+    "mother": "",
+    "notes": "",
+    "deceased": false,
+    "fb": "https://www.facebook.com/subramaniam.singaram.1"
+  },
+  {
+    "id": "pmy9ri2h2g0zf",
+    "name": "Mother of SUNTHARI",
+    "gender": "F",
+    "birth": "",
+    "death": "",
+    "photo": "",
+    "spouse": "pmy9ri2h2r7pb",
+    "father": "",
+    "mother": "",
+    "notes": "",
+    "deceased": false,
+    "fb": ""
+  },
+  {
+    "id": "pmy9ri2h47si1",
+    "name": "KOMATHY SUBRAMANIAM",
+    "gender": "F",
+    "birth": "1995-12-25",
+    "death": "",
+    "photo": "PICTURE/KOMATHY SUBRAMANIAM.jpeg",
+    "spouse": "",
+    "father": "pmy9ri2h2r7pb",
+    "mother": "pmy9ri2h2g0zf",
+    "notes": "",
+    "deceased": false,
+    "fb": "https://www.facebook.com/mathy.subra"
+  },
+  {
+    "id": "pmy9rlxcxf5fr",
+    "name": "MAHTAVI SUBRAMANIAM",
+    "gender": "F",
+    "birth": "",
+    "death": "",
+    "photo": "PICTURE/MAHTAVI SUBRAMANIAM.jpeg",
+    "spouse": "pmy9rnxshqhbf",
+    "father": "pmy9ri2h2r7pb",
+    "mother": "pmy9ri2h2g0zf",
+    "notes": "",
+    "deceased": false,
+    "fb": ""
+  },
+  {
+    "id": "pmy9rnxshqhbf",
+    "name": "VIKRAM CHANDRAN",
+    "gender": "M",
+    "birth": "",
+    "death": "",
+    "photo": "PICTURE/VIKRAM CHANDRAN.jpeg",
+    "spouse": "pmy9rlxcxf5fr",
+    "father": "",
+    "mother": "",
+    "notes": "",
+    "deceased": false,
+    "fb": "https://www.facebook.com/vikram.chandran.7"
+  },
+  {
+    "id": "pmy9s445kq19a",
+    "name": "ANAND SUBRAMANIAM",
+    "gender": "M",
+    "birth": "",
+    "death": "",
+    "photo": "",
+    "spouse": "",
+    "father": "pmy9ri2h2r7pb",
+    "mother": "pmy9ri2h2g0zf",
+    "notes": "",
+    "deceased": false,
+    "fb": "https://www.facebook.com/anand.subramaniam.927"
   }
 ]
