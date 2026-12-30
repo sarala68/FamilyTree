@@ -5185,12 +5185,26 @@
     "gender": "M",
     "birth": "",
     "death": "",
-    "photo": "",
-    "spouse": "",
+    "photo": "PICTURE/ANAND SUBRAMANIAM.jpeg",
+    "spouse": "pmy9tep0xojxn",
     "father": "pmy9ri2h2r7pb",
     "mother": "pmy9ri2h2g0zf",
     "notes": "",
     "deceased": false,
     "fb": "https://www.facebook.com/anand.subramaniam.927"
+  },
+  {
+    "id": "pmy9tep0xojxn",
+    "name": "THURGA THEVI",
+    "gender": "F",
+    "birth": "",
+    "death": "",
+    "photo": "PICTURE/THURGA THEVI.jpeg",
+    "spouse": "pmy9s445kq19a",
+    "father": "",
+    "mother": "",
+    "notes": "",
+    "deceased": false,
+    "fb": ""
   }
 ]
